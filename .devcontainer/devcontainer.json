@@ -1,0 +1,19 @@
+{
+  "name": "Samsung MDM Remover",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:18",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "forwardPorts": [3000, 3001, 3002],
+  "portsAttributes": {
+    "3000": { "label": "Frontend", "onAutoForward": "openBrowser" },
+    "3001": { "label": "Backend API", "onAutoForward": "ignore" },
+    "3002": { "label": "Admin Dashboard", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "npm run setup && cd backend && node scripts/init-db.js",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint"]
+    }
+  }
+}
